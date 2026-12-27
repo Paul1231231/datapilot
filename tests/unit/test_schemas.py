@@ -3,51 +3,48 @@ from pydantic import ValidationError
 
 from datapilot.schemas.plan import (
     AnalysisPlan,
-    AnalysisTask,
+    TaskStep,
 )
 
 
-def test_valid_analysis_task():
-    task = AnalysisTask(
-        task_id="task_1",
-        description="Calculate quarterly revenue",
-        assigned_agent="data_engineer",
-        dependencies=[],
+def test_valid_task_step():
+    step = TaskStep(
+        id="calculate_revenue",
+        task_type="query_sql",
+        goal="Calculate quarterly revenue",
     )
 
-    assert task.assigned_agent == "data_engineer"
+    assert step.task_type == "query_sql"
 
 
-def test_invalid_agent_assignment():
+def test_invalid_task_type():
     with pytest.raises(ValidationError):
-        AnalysisTask(
-            task_id="task_1",
-            description="Calculate quarterly revenue",
-            assigned_agent="marketing_agent",
+        TaskStep(
+            id="calculate_revenue",
+            task_type="marketing_agent",
+            goal="Calculate quarterly revenue",
         )
 
 
 def test_valid_analysis_plan():
     plan = AnalysisPlan(
-        objective="Investigate quarterly revenue decline",
-        tasks=[
-            AnalysisTask(
-                task_id="task_1",
-                description="Calculate quarterly revenue",
-                assigned_agent="data_engineer",
+        question="Investigate quarterly revenue decline",
+        steps=[
+            TaskStep(
+                id="calculate_revenue",
+                task_type="query_sql",
+                goal="Calculate quarterly revenue",
             )
         ],
-        reasoning="Revenue must be calculated before investigating trends.",
     )
 
-    assert len(plan.tasks) == 1
-    assert plan.tasks[0].task_id == "task_1"
+    assert len(plan.steps) == 1
+    assert plan.steps[0].id == "calculate_revenue"
 
 
-def test_empty_task_list_is_rejected():
+def test_empty_step_list_is_rejected():
     with pytest.raises(ValidationError):
         AnalysisPlan(
-            objective="Investigate quarterly revenue decline",
-            tasks=[],
-            reasoning="No tasks were generated.",
+            question="Investigate quarterly revenue decline",
+            steps=[],
         )
