@@ -131,27 +131,5 @@ uv run pytest
 uv run python -m datapilot.evals.runner
 ```
 
-| Metric | Target | Current Result |
-|---|---|---|
-| **SQL Execution Accuracy** | `>= 85%` | `<X%>` (`<N>` cases) |
-| **Trajectory Validity** | `>= 95%` | `<X%>` |
-| **Adversarial Block Rate** | `100%` | `<X%>` |
-| **p95 End-to-End Latency** | `< 12s` | `<X.Xs>` |
-
 ---
 
-## Demo
-
-<!-- Replace with a 20–30 second recording showing a multi-turn question, generated SQL, and trace output -->
-`![DataPilot Demo](assets/demo.gif)`
-
----
-
-## License
-
-MIT License — see `LICENSE` for details.
-
-
-## License
-
-Add a `LICENSE` file and update this section to reflect the license you choose.
