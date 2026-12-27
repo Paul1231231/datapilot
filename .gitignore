@@ -19,3 +19,8 @@ data/processed/*
 
 # OS
 .DS_Store
+
+artifacts/
+.crewai/
+evals/traces/*.jsonl
+evals/last_report.json
